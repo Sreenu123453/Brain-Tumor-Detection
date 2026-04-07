@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Symptom Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='custom.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Brain Tumor Symptom Checker</h2>
+        <form method="post">
+            <label>Fever:</label>
+            <select name="fever">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select><br><br>
+            <label>Headache:</label>
+            <select name="headache">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select><br><br>
+            <label>Vomiting:</label>
+            <select name="vomiting">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select><br><br>
+            <label>Vision Problems:</label>
+            <select name="vision">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select><br><br>
+            <label>Seizures:</label>
+            <select name="seizures">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select><br><br>
+            <label>Weakness:</label>
+            <select name="weakness">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select><br><br>
+            <label>Duration of symptoms (days):</label>
+            <input type="number" name="duration" min="0" required><br><br>
+            <button type="submit">Check</button>
+        </form>
+    </div>
+</body>
+</html> 

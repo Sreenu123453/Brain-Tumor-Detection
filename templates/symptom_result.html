@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Symptom Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='custom.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Symptom Analysis Result</h2>
+        <p>{{ message }}</p>
+        <h3>Recommended Medicines:</h3>
+        <ul>
+            {% for med in medicines %}
+                <li>{{ med }}</li>
+            {% endfor %}
+        </ul>
+        {% if next_action == 'ct' %}
+            <form action="/ct" method="get">
+                <button type="submit">Proceed to CT Scan</button>
+            </form>
+        {% endif %}
+        <a href="/">Back to Symptom Checker</a>
+    </div>
+</body>
+</html> 

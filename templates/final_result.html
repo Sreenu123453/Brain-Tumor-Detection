@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Final Result</title>
+</head>
+<body>
+    <h2>Final MRI Result</h2>
+    <p>{{ message }}</p>
+    {% if mri_image %}
+        <img src="/uploads/{{ mri_image }}" alt="MRI Image" style="max-width:400px;">
+    {% endif %}
+    <br><a href="/">Back to Symptom Checker</a>
+</body>
+</html> 

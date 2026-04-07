@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CT Scan Result</title>
+    <link rel="stylesheet" href="/static/custom.css">
+    <style>
+        .img-row { display: flex; gap: 20px; justify-content: center; margin-bottom: 20px; }
+        .img-col { text-align: center; }
+        .img-col img { max-width: 220px; max-height: 220px; border-radius: 8px; border: 1px solid #ccc; }
+        .result-box { background: #f8f8f8; padding: 20px; border-radius: 8px; margin: 20px auto; max-width: 600px; }
+        .grade { font-size: 1.2em; font-weight: bold; color: #b22222; }
+        .original-img-section { text-align: center; margin-bottom: 20px; }
+        .filename-label { color: #555; font-size: 1em; margin-bottom: 5px; }
+        .confidence { color: #007bff; font-weight: bold; margin-bottom: 10px; }
+        .mri-proceed-box { background: #e7f3ff; padding: 20px; border-radius: 8px; margin: 30px auto 0 auto; max-width: 500px; text-align: center; }
+        .proceed-btn { padding: 10px 24px; font-size: 16px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .proceed-btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h2>CT Scan Result</h2>
+    <div class="result-box">
+        <p><strong>Prediction:</strong> {{ prediction }}</p>
+        <p class="confidence">CT Scan Accuracy: {{ ct_prob }}%</p>
+        {% if medicines %}
+            <p><strong>Recommended Medicines:</strong></p>
+            <ul>
+                {% for med in medicines %}
+                    <li>{{ med }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if grade %}
+            <p class="grade"><strong>Tumor Grade:</strong> {{ grade }}</p>
+            <p><strong>Explanation:</strong> {{ explanation }}</p>
+        {% endif %}
+    </div>
+    <div class="original-img-section">
+        <div><span class="filename-label">Original CT Image: {{ session['ct_image'] }}</span></div>
+        <img src="/uploads/{{ session['ct_image'] }}" alt="Original CT" style="max-width:320px; max-height:320px;">
+    </div>
+    {% if mask and overlay and gradcam %}
+        <div class="img-row">
+            <div class="img-col">
+                <div>Segmentation Mask</div>
+                <img src="/static/{{ mask }}" alt="Segmentation Mask">
+            </div>
+            <div class="img-col">
+                <div>Overlay</div>
+                <img src="/static/{{ overlay }}" alt="Overlay">
+            </div>
+            <div class="img-col">
+                <div>Grad-CAM</div>
+                <img src="/static/{{ gradcam }}" alt="Grad-CAM">
+            </div>
+        </div>
+    {% endif %}
+    <div class="mri-proceed-box">
+        <h3>For more clarity and confirmation, please upload an MRI image.</h3>
+        <form action="/mri" method="get">
+            <button type="submit" class="proceed-btn">Proceed for MRI Image</button>
+        </form>
+    </div>
+    <a href="/">Back to Home</a>
+</body>
+</html> 

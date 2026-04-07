@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Detection System</title>
+    <link rel="stylesheet" href="static\styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script defer src="static\script.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="navbar">
+            <div class="logo">
+                <h1><i class="fas fa-brain"></i> Brain Tumor AI</h1>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#patients">Patients</a></li>
+                    <li><a href="{{ url_for('symptom_checker') }}">Detection</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#login">Login/Sign-Up</a></li>
+                </ul>
+            </nav>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <div class="hero medical-hero">
+            <div class="hero-content">
+                <h2>AI-Powered <span>Brain Tumor Detection</span></h2>
+                <p>Revolutionizing early diagnosis with advanced AI, CT/MRI scan analysis, and expert medical insights.</p>
+                <a href="{{ url_for('symptom_checker') }}" class="btn">Start Detection</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://media.istockphoto.com/id/1250205787/photo/brain-tumor.jpg?s=612x612&w=0&k=20&c=iu9lulr9RpYsFA2r8NqdEAzxxewm4jNNaH4hV3IAY-0=" alt="MRI Brain Scan" />
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section">
+        <div class="section-header">
+            <h2>About Us</h2>
+            <p>Empowering healthcare with AI-driven brain tumor diagnostics</p>
+        </div>
+        <div class="about-container">
+            <div class="about-img">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE4-N-LAoTzEedh2WreNo0XuVuYlAqdLGCog&s" alt="AI in Healthcare" />
+            </div>
+            <div class="about-info">
+                <h3>Our Mission</h3>
+                <p>We leverage state-of-the-art artificial intelligence to assist doctors and patients in the early detection of brain tumors. Our platform analyzes CT and MRI scans, providing fast, accurate, and reliable results to support clinical decisions and improve patient outcomes.</p>
+                <ul>
+                    <li><i class="fas fa-microchip"></i> Advanced AI Algorithms</li>
+                    <li><i class="fas fa-user-md"></i> Expert Medical Team</li>
+                    <li><i class="fas fa-notes-medical"></i> Comprehensive Symptom Analysis</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Specialists</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #2e86c1;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: #7d8c9e;
+            font-weight: 400;
+        }
+
+        .doctors-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(46, 134, 193, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid #e8f4fd;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(46, 134, 193, 0.15);
+            border-color: #2e86c1;
+        }
+
+        .doctor-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid #2e86c1;
+            transition: all 0.3s ease;
+        }
+
+        .doctor-card:hover img {
+            transform: scale(1.05);
+            border-color: #1f5f99;
+        }
+
+        .doctor-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .doctor-card .specialty {
+            font-size: 1rem;
+            color: #00bcd4;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .doctor-card .experience {
+            font-size: 0.9rem;
+            color: #7d8c9e;
+            margin-bottom: 20px;
+        }
+
+        .info-btn {
+            background: linear-gradient(135deg, #2e86c1 0%, #00bcd4 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(46, 134, 193, 0.3);
+        }
+
+        .info-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 134, 193, 0.4);
+            background: linear-gradient(135deg, #1f5f99 0%, #0097a7 100%);
+        }
+
+        .info-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2e86c1 0%, #00bcd4 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .doctor-photo-large {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            float: left;
+            margin: 0 25px 20px 0;
+            border: 5px solid #2e86c1;
+        }
+
+        .doctor-info h4 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .doctor-info p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .credentials {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #2e86c1;
+        }
+
+        .credentials h5 {
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .credentials ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .credentials li {
+            color: #555;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .credentials li:before {
+            content: "✓";
+            color: #2e86c1;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #e8f4fd, #f0fbff);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-info h5 {
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .contact-item strong {
+            min-width: 100px;
+            color: #2e86c1;
+        }
+
+        @media (max-width: 768px) {
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .doctors-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+            
+            .doctor-photo-large {
+                float: none;
+                display: block;
+                margin: 0 auto 20px auto;
+            }
+        }
+
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .doctors-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Doctors Section -->
+    <section id="doctors" class="section">
+        <div class="section-header">
+            <h2>Meet Our Brain Tumor Specialists</h2>
+            <p>Expert Neurosurgeons, Oncologists, and Radiologists</p>
+        </div>
+        <div class="doctors-container">
+            <!-- Doctor 1 -->
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Arjun Krishnamurthy, Neurosurgeon">
+                <h3>Dr. Arjun Krishnamurthy</h3>
+                <p class="specialty">Senior Neurosurgeon</p>
+                <p class="experience">15+ years experience in brain tumor surgery</p>
+                <button class="info-btn" onclick="openModal('modal1')">Learn More</button>
+            </div>
+
+            <!-- Doctor 2 -->
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Priya Menon, Neuro-Oncologist">
+                <h3>Dr. Priya Menon</h3>
+                <p class="specialty">Neuro-Oncologist</p>
+                <p class="experience">12+ years in brain cancer treatment</p>
+                <button class="info-btn" onclick="openModal('modal2')">Learn More</button>
+            </div>
+
+            <!-- Doctor 3 -->
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Dr. Rajesh Gupta, Radiation Oncologist">
+                <h3>Dr. Rajesh Gupta</h3>
+                <p class="specialty">Radiation Oncologist</p>
+                <p class="experience">18+ years in radiation therapy</p>
+                <button class="info-btn" onclick="openModal('modal3')">Learn More</button>
+            </div>
+
+            <!-- Doctor 4 -->
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/women/38.jpg" alt="Dr. Kavitha Reddy, Neuroradiologist">
+                <h3>Dr. Kavitha Reddy</h3>
+                <p class="specialty">Neuroradiologist</p>
+                <p class="experience">10+ years in brain imaging & diagnosis</p>
+                <button class="info-btn" onclick="openModal('modal4')">Learn More</button>
+            </div>
+
+            <!-- Doctor 5 -->
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Dr. Suresh Kumar, Pediatric Neurosurgeon">
+                <h3>Dr. Suresh Kumar</h3>
+                <p class="specialty">Pediatric Neurosurgeon</p>
+                <p class="experience">20+ years in pediatric brain surgery</p>
+                <button class="info-btn" onclick="openModal('modal5')">Learn More</button>
+            </div>
+
+            <!-- Doctor 6 -->
+            <div class="doctor-card">
+                <img src="https://randomuser.me/api/portraits/women/29.jpg" alt="Dr. Anjali Singh, Neuropsychologist">
+                <h3>Dr. Anjali Singh</h3>
+                <p class="specialty">Neuropsychologist</p>
+                <p class="experience">8+ years in cognitive rehabilitation</p>
+                <button class="info-btn" onclick="openModal('modal6')">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal 1 - Dr. Arjun Krishnamurthy -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Dr. Arjun Krishnamurthy</h3>
+                <span class="close" onclick="closeModal('modal1')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Arjun Krishnamurthy" class="doctor-photo-large">
+                <div class="doctor-info">
+                    <h4>Senior Neurosurgeon & Brain Tumor Specialist</h4>
+                    <p>Dr. Arjun Krishnamurthy is a highly skilled neurosurgeon with over 15 years of experience specializing in brain tumor surgery. He has performed over 2,000 successful brain tumor operations and is renowned for his precision in complex tumor removals.</p>
+                    
+                    <p>Dr. Krishnamurthy completed his neurosurgery residency at AIIMS Delhi and pursued advanced fellowship training in stereotactic and functional neurosurgery at Johns Hopkins Hospital, USA. He specializes in minimally invasive techniques and awake craniotomy procedures.</p>
+
+                    <div class="credentials">
+                        <h5>Specializations & Expertise:</h5>
+                        <ul>
+                            <li>Glioblastoma and High-grade Glioma Surgery</li>
+                            <li>Meningioma and Acoustic Neuroma Removal</li>
+                            <li>Awake Craniotomy for Eloquent Area Tumors</li>
+                            <li>Stereotactic Brain Biopsy</li>
+                            <li>Endoscopic Brain Surgery</li>
+                            <li>Brain Metastases Treatment</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-info">
+                        <h5>Consultation Details:</h5>
+                        <div class="contact-item">
+                            <strong>Clinic Days:</strong> Monday, Wednesday, Friday
+                        </div>
+                        <div class="contact-item">
+                            <strong>Timing:</strong> 9:00 AM - 5:00 PM
+                        </div>
+                        <div class="contact-item">
+                            <strong>Phone:</strong> +91-98765-43210
+                        </div>
+                        <div class="contact-item">
+                            <strong>Email:</strong> dr.arjun@neurohospital.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 - Dr. Priya Menon -->
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Dr. Priya Menon</h3>
+                <span class="close" onclick="closeModal('modal2')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Priya Menon" class="doctor-photo-large">
+                <div class="doctor-info">
+                    <h4>Neuro-Oncologist & Brain Cancer Specialist</h4>
+                    <p>Dr. Priya Menon is a distinguished neuro-oncologist with 12+ years of experience in treating brain cancers. She leads our brain tumor multidisciplinary team and has published extensively on novel treatment approaches for glioblastoma and other primary brain tumors.</p>
+                    
+                    <p>She completed her medical oncology training at Tata Memorial Hospital and pursued specialized neuro-oncology fellowship at MD Anderson Cancer Center, USA. Dr. Menon is actively involved in clinical trials for innovative brain tumor therapies.</p>
+
+                    <div class="credentials">
+                        <h5>Specializations & Expertise:</h5>
+                        <ul>
+                            <li>Glioblastoma and Anaplastic Glioma Treatment</li>
+                            <li>Primary CNS Lymphoma Management</li>
+                            <li>Brain Metastases Chemotherapy</li>
+                            <li>Targeted Therapy and Immunotherapy</li>
+                            <li>Clinical Trial Coordination</li>
+                            <li>Palliative Care for Brain Tumors</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-info">
+                        <h5>Consultation Details:</h5>
+                        <div class="contact-item">
+                            <strong>Clinic Days:</strong> Tuesday, Thursday, Saturday
+                        </div>
+                        <div class="contact-item">
+                            <strong>Timing:</strong> 10:00 AM - 6:00 PM
+                        </div>
+                        <div class="contact-item">
+                            <strong>Phone:</strong> +91-98765-43211
+                        </div>
+                        <div class="contact-item">
+                            <strong>Email:</strong> dr.priya@neurohospital.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 - Dr. Rajesh Gupta -->
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Dr. Rajesh Gupta</h3>
+                <span class="close" onclick="closeModal('modal3')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Dr. Rajesh Gupta" class="doctor-photo-large">
+                <div class="doctor-info">
+                    <h4>Radiation Oncologist & Stereotactic Radiosurgery Expert</h4>
+                    <p>Dr. Rajesh Gupta brings 18+ years of expertise in radiation oncology with a special focus on brain tumor treatment. He is a pioneer in stereotactic radiosurgery (SRS) and has treated over 3,000 patients with various brain tumors using advanced radiation techniques.</p>
+                    
+                    <p>He trained at Cancer Institute, Chennai, and completed advanced training in CyberKnife and Gamma Knife radiosurgery in Germany. Dr. Gupta is known for his precision in delivering high-dose radiation while minimizing damage to healthy brain tissue.</p>
+
+                    <div class="credentials">
+                        <h5>Specializations & Expertise:</h5>
+                        <ul>
+                            <li>Stereotactic Radiosurgery (SRS)</li>
+                            <li>CyberKnife and Gamma Knife Procedures</li>
+                            <li>Intensity-Modulated Radiation Therapy (IMRT)</li>
+                            <li>Brain Metastases Radiosurgery</li>
+                            <li>Recurrent Brain Tumor Re-irradiation</li>
+                            <li>Functional Radiosurgery for Trigeminal Neuralgia</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-info">
+                        <h5>Consultation Details:</h5>
+                        <div class="contact-item">
+                            <strong>Clinic Days:</strong> Monday, Wednesday, Friday
+                        </div>
+                        <div class="contact-item">
+                            <strong>Timing:</strong> 8:00 AM - 4:00 PM
+                        </div>
+                        <div class="contact-item">
+                            <strong>Phone:</strong> +91-98765-43212
+                        </div>
+                        <div class="contact-item">
+                            <strong>Email:</strong> dr.rajesh@neurohospital.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4 - Dr. Kavitha Reddy -->
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Dr. Kavitha Reddy</h3>
+                <span class="close" onclick="closeModal('modal4')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://randomuser.me/api/portraits/women/38.jpg" alt="Dr. Kavitha Reddy" class="doctor-photo-large">
+                <div class="doctor-info">
+                    <h4>Neuroradiologist & Advanced Brain Imaging Specialist</h4>
+                    <p>Dr. Kavitha Reddy is an expert neuroradiologist with 10+ years of experience in brain tumor imaging and diagnosis. She specializes in advanced MRI techniques and is instrumental in pre-surgical planning and post-treatment monitoring.</p>
+                    
+                    <p>She completed her radiology residency at AIIMS and pursued specialized neuroradiology fellowship at Massachusetts General Hospital, USA. Dr. Reddy is proficient in the latest imaging technologies including 7T MRI and advanced perfusion imaging.</p>
+
+                    <div class="credentials">
+                        <h5>Specializations & Expertise:</h5>
+                        <ul>
+                            <li>Advanced Brain MRI and Spectroscopy</li>
+                            <li>Perfusion and Diffusion Imaging</li>
+                            <li>Functional MRI (fMRI) for Surgical Planning</li>
+                            <li>CT and MRI-guided Brain Biopsies</li>
+                            <li>Post-treatment Imaging Assessment</li>
+                            <li>Pediatric Brain Tumor Imaging</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-info">
+                        <h5>Consultation Details:</h5>
+                        <div class="contact-item">
+                            <strong>Clinic Days:</strong> All weekdays
+                        </div>
+                        <div class="contact-item">
+                            <strong>Timing:</strong> 9:00 AM - 6:00 PM
+                        </div>
+                        <div class="contact-item">
+                            <strong>Phone:</strong> +91-98765-43213
+                        </div>
+                        <div class="contact-item">
+                            <strong>Email:</strong> dr.kavitha@neurohospital.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5 - Dr. Suresh Kumar -->
+    <div id="modal5" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Dr. Suresh Kumar</h3>
+                <span class="close" onclick="closeModal('modal5')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Dr. Suresh Kumar" class="doctor-photo-large">
+                <div class="doctor-info">
+                    <h4>Pediatric Neurosurgeon & Children's Brain Tumor Specialist</h4>
+                    <p>Dr. Suresh Kumar is a renowned pediatric neurosurgeon with 20+ years of experience treating brain tumors in children. He has successfully operated on over 1,500 pediatric patients and is known for his gentle approach and excellent outcomes in complex cases.</p>
+                    
+                    <p>He trained at PGIMER Chandigarh and completed pediatric neurosurgery fellowship at Boston Children's Hospital, USA. Dr. Kumar is passionate about minimally invasive techniques in pediatric brain surgery and has pioneered several innovative approaches.</p>
+
+                    <div class="credentials">
+                        <h5>Specializations & Expertise:</h5>
+                        <ul>
+                            <li>Pediatric Brain Tumor Surgery (all ages)</li>
+                            <li>Medulloepithelioma and PNET Treatment</li>
+                            <li>Craniopharyngioma Surgery in Children</li>
+                            <li>Minimally Invasive Pediatric Techniques</li>
+                            <li>Congenital Brain Tumor Management</li>
+                            <li>Pediatric Hydrocephalus Treatment</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-info">
+                        <h5>Consultation Details:</h5>
+                        <div class="contact-item">
+                            <strong>Clinic Days:</strong> Tuesday, Thursday, Saturday
+                        </div>
+                        <div class="contact-item">
+                            <strong>Timing:</strong> 8:00 AM - 3:00 PM
+                        </div>
+                        <div class="contact-item">
+                            <strong>Phone:</strong> +91-98765-43214
+                        </div>
+                        <div class="contact-item">
+                            <strong>Email:</strong> dr.suresh@neurohospital.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6 - Dr. Anjali Singh -->
+    <div id="modal6" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Dr. Anjali Singh</h3>
+                <span class="close" onclick="closeModal('modal6')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img src="https://randomuser.me/api/portraits/women/29.jpg" alt="Dr. Anjali Singh" class="doctor-photo-large">
+                <div class="doctor-info">
+                    <h4>Neuropsychologist & Cognitive Rehabilitation Specialist</h4>
+                    <p>Dr. Anjali Singh is a specialized neuropsychologist with 8+ years of experience in cognitive assessment and rehabilitation for brain tumor patients. She plays a crucial role in pre-surgical cognitive mapping and post-treatment recovery programs.</p>
+                    
+                    <p>She completed her PhD in Clinical Neuropsychology from NIMHANS Bangalore and pursued advanced training in cognitive rehabilitation at University of California, San Francisco. Dr. Singh is dedicated to helping patients regain cognitive function after brain tumor treatment.</p>
+
+                    <div class="credentials">
+                        <h5>Specializations & Expertise:</h5>
+                        <ul>
+                            <li>Pre-surgical Cognitive Assessment</li>
+                            <li>Post-surgical Cognitive Rehabilitation</li>
+                            <li>Memory and Language Function Testing</li>
+                            <li>Quality of Life Assessment</li>
+                            <li>Family Counseling and Support</li>
+                            <li>Cognitive Training Programs</li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-info">
+                        <h5>Consultation Details:</h5>
+                        <div class="contact-item">
+                            <strong>Clinic Days:</strong> Monday to Friday
+                        </div>
+                        <div class="contact-item">
+                            <strong>Timing:</strong> 10:00 AM - 5:00 PM
+                        </div>
+                        <div class="contact-item">
+                            <strong>Phone:</strong> +91-98765-43215
+                        </div>
+                        <div class="contact-item">
+                            <strong>Email:</strong> dr.anjali@neurohospital.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = "block";
+            document.body.style.overflow = "hidden"; // Prevent scrolling when modal is open
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+            document.body.style.overflow = "auto"; // Restore scrolling
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = "none";
+                    document.body.style.overflow = "auto";
+                }
+            });
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    if (modal.style.display === 'block') {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+        });
+
+        // Add smooth scrolling and entrance animation
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.doctor-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
+
+    <!-- Patients Section -->
+    <section id="patients" class="section">
+        <div class="section-header">
+            <h2>For Patients</h2>
+            <p>Access your reports, upload scans, and track your health</p>
+            
+            
+        </div>
+        <div class="patients-container">
+            <div class="patient-feature">
+                <i class="fas fa-notes-medical"></i>
+                <h3>Symptom Input</h3>
+                <p>Describe your symptoms to help doctors and AI provide better insights.</p>
+            </div>
+            <div class="patient-feature">
+                <i class="fas fa-upload"></i>
+                <h3>Upload Scans</h3>
+                <p>Upload your CT/MRI images for instant AI analysis and detection.</p>
+            </div>
+             <div class="patient-feature">
+                <i class="fas fa-file-medical"></i>
+                <h3>View Reports</h3>
+                <p>Access your previous scan results and doctor comments securely.</p>
+            </div>
+            
+        </div>
+    </section>
+            
+    <!-- Contact Us Section -->
+    <section id="contact" class="section">
+    <div class="section-header">
+        <h2>Contact Us</h2>
+        <p>Reach out for appointments, queries, or support</p>
+    </div>
+    <div class="contact-container">
+        <div class="contact-form">
+            <!-- Updated form -->
+            <form id="contactForm" action="/send_email" method="POST">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <div class="info-item">
+                <i class="fas fa-hospital"></i>
+                <p>NeuroAI Diagnostics Center, Venkata Ramana Colony Street, Kurnool, Andhra Pradesh</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <p>+91 7634282386</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <p>contact@neuroai.com</p>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12345.67890!2d-73.9877!3d40.7585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDM5JzMxLjgiTiA3M8KwNTknMTUuNyJX!5e0!3m2!1sen!2sus!4v1234567890!5m2!1sen!2sus" 
+                        width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" title="Hospital Location">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <!-- Login/Sign-Up Section -->
+    <section id="login" class="section">
+        <div class="section-header">
+            <h2>Login / Sign-Up</h2>
+            <p>Access your dashboard as a patient or doctor</p>
+        </div>
+        <div class="login-container">
+            <form id="loginForm" aria-label="Login Form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required autocomplete="current-password">
+                </div>
+                <div class="form-group">
+                    <select id="userType" required aria-label="Select user type">
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                    </select>
+                </div>
+                <div id="loginError" class="form-error" aria-live="assertive" style="display:none;"></div>
+                <button type="submit" class="btn-primary" aria-label="Login">Login</button>
+                <p class="signup-link">Don't have an account? <a href="#" id="openSignupModal" aria-haspopup="dialog">Sign Up</a></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="signupTitle" style="display:none;">
+        <div class="modal-content">
+            <button class="modal-close" id="closeSignupModal" aria-label="Close Sign Up">&times;</button>
+            <h2 id="signupTitle">Sign Up</h2>
+            <form id="signupForm" aria-label="Sign Up Form">
+                <div class="form-group">
+                    <label for="signupName">Name</label>
+                    <input type="text" id="signupName" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <select id="signupUserType" required aria-label="Select user type">
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                    </select>
+                </div>
+                <div id="signupError" class="form-error" aria-live="assertive" style="display:none;"></div>
+                <div id="signupSuccess" class="form-success" aria-live="polite" style="display:none;"></div>
+                <button type="submit" class="btn-primary" aria-label="Sign Up">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Section (UI only, post-login) -->
+    <section id="dashboard" class="section" style="display:none;">
+        <div class="section-header">
+            <h2>Dashboard</h2>
+            <p id="dashboardWelcome">Welcome!</p>
+            <div id="dashboardUserInfo" class="dashboard-user-info"></div>
+        </div>
+        <!-- Patient Dashboard -->
+        <div id="patientDashboard" class="dashboard-container" style="display:none;">
+            <div class="dashboard-card">
+    <i class="fas fa-user-md"></i>
+    <h3>Contact Doctor</h3>
+    <p>Send a quick message to your doctor for advice.</p>
+    <button class="btn" onclick="openAppointmentModal()">Contact Now</button>
+</div>
+
+<div id="appointmentModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="appointmentTitle" style="display:none;">
+    <div class="modal-content">
+        <button class="modal-close" id="closeAppointmentModal" aria-label="Close Appointment Booking">&times;</button>
+        <h2 id="appointmentTitle">Book Doctor Appointment</h2>
+        <form id="appointmentForm" aria-label="Book Appointment Form">
+            <div class="form-group">
+                <label for="patientName">Patient Name</label>
+                <input type="text" id="patientName" required autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label for="patientEmail">Email</label>
+                <input type="email" id="patientEmail" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="patientPhone">Phone Number</label>
+                <input type="tel" id="patientPhone" required autocomplete="tel">
+            </div>
+            <div class="form-group">
+                <label for="doctorSpecialty">Doctor Specialty</label>
+                <select id="doctorSpecialty" required aria-label="Select doctor specialty">
+                    <option value="">Select Specialty</option>
+                    <option value="general">General Physician</option>
+                    <option value="cardiology">Cardiologist</option>
+                    <option value="neurology">Neurologist</option>
+                    <option value="orthopedic">Orthopedic</option>
+                    <option value="dermatology">Dermatologist</option>
+                    <option value="pediatric">Pediatrician</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="appointmentDate">Preferred Date</label>
+                <input type="date" id="appointmentDate" required>
+            </div>
+            <div class="form-group">
+                <label for="appointmentTime">Preferred Time</label>
+                <select id="appointmentTime" required aria-label="Select preferred time">
+                    <option value="">Select Time</option>
+                    <option value="09:00">9:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="16:00">4:00 PM</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="appointmentReason">Reason for Visit</label>
+                <textarea id="appointmentReason" rows="3" placeholder="Brief description of your health concern" required></textarea>
+            </div>
+            <div id="appointmentError" class="form-error" aria-live="assertive" style="display:none;"></div>
+            <div id="appointmentSuccess" class="form-success" aria-live="polite" style="display:none;"></div>
+            <button type="submit" class="btn-primary" aria-label="Book Appointment">Book Appointment</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openAppointmentModal() {
+    document.getElementById('appointmentModal').style.display = 'block';
+}
+
+document.getElementById('closeAppointmentModal').onclick = function() {
+    document.getElementById('appointmentModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('appointmentModal');
+    if (event.target == modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// Set minimum date to today
+document.getElementById('appointmentDate').min = new Date().toISOString().split('T')[0];
+
+// Handle form submission
+document.getElementById('appointmentForm').onsubmit = function(e) {
+    e.preventDefault();
+    const successDiv = document.getElementById('appointmentSuccess');
+    successDiv.textContent = 'Appointment request submitted successfully! We will contact you soon to confirm.';
+    successDiv.style.display = 'block';
+    
+    // Hide success message and close modal after 3 seconds
+    setTimeout(() => {
+        successDiv.style.display = 'none';
+        document.getElementById('appointmentModal').style.display = 'none';
+        document.getElementById('appointmentForm').reset();
+    }, 3000);
+}
+</script>
+            <div class="dashboard-card">
+                <i class="fas fa-upload"></i>
+                <h3>Upload New Scan</h3>
+                <p>Submit a new CT/MRI image for AI detection.</p>
+                <a href="{{ url_for('symptom_checker') }}" class="btn">Start Detection</a>
+            </div>
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Comments - Brain Tumor Information</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dashboard-card i {
+            font-size: 48px;
+            color: #e74c3c;
+            margin-bottom: 16px;
+        }
+        
+        .dashboard-card h3 {
+            margin: 0 0 12px 0;
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .dashboard-card p {
+            color: #666;
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .tumor-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .tumor-section:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .tumor-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .tumor-header:hover {
+            background: linear-gradient(135deg, #2980b9, #1f618d);
+        }
+
+        .tumor-header h3 {
+            margin: 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .expand-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .tumor-header.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .tumor-content {
+            display: none;
+            padding: 25px;
+            background: white;
+        }
+
+        .tumor-content.expanded {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .info-card h4 {
+            margin: 0 0 12px 0;
+            color: #2c3e50;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-card p, .info-card ul {
+            margin: 0;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .info-card ul {
+            margin-left: 20px;
+        }
+
+        .severity-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+
+        .severity-low { background: #d4edda; color: #155724; }
+        .severity-medium { background: #fff3cd; color: #856404; }
+        .severity-high { background: #f8d7da; color: #721c24; }
+
+        .overview-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .overview-section h3 {
+            margin: 0 0 15px 0;
+            font-size: 24px;
+        }
+
+        .overview-section p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+            
+            .modal-header, .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-card">
+        <i class="fas fa-comments-medical"></i>
+        <h3>Doctor Comments</h3>
+        <p>Read feedback and recommendations from our specialists.</p>
+        <button class="btn" onclick="openCommentsModal()">
+            <i class="fas fa-eye"></i> Show Comments
+        </button>
+    </div>
+
+    <div id="commentsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-brain"></i>
+                    Brain Tumor Detection - Doctor Comments & Recommendations
+                </h2>
+                <button class="modal-close" onclick="closeCommentsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="overview-section">
+                    <h3>AI-Assisted Brain Tumor Detection</h3>
+                    <p>Our specialists have reviewed AI detection results and provided comprehensive feedback on different types of brain tumors, their characteristics, and treatment recommendations.</p>
+                </div>
+
+                <div class="tumor-section">
+                    <div class="tumor-header" onclick="toggleSection('glioblastoma')">
+                        <h3>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Glioblastoma (GBM)
+                            <span class="severity-indicator severity-high">High Grade</span>
+                        </h3>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="tumor-content" id="glioblastoma">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <h4><i class="fas fa-stethoscope"></i> Doctor's Feedback</h4>
+                                <p>Glioblastoma is the most aggressive primary brain tumor. AI detection shows high accuracy in identifying irregular borders and heterogeneous enhancement patterns. Early detection through AI significantly improves treatment planning and patient outcomes.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4><i class="fas fa-prescription-bottle-alt"></i> Treatment Recommendations</h4>
+                                <ul>
+                                    <li>Immediate surgical resection when possible</li>
+                                    <li>Concurrent radiation therapy (60 Gy over 6 weeks)</li>
+                                    <li>Temozolomide chemotherapy</li>
+                                    <li>Clinical trial participation when appropriate</li>
+                                    <li>Palliative care integration from diagnosis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tumor-section">
+                    <div class="tumor-header" onclick="toggleSection('meningioma')">
+                        <h3>
+                            <i class="fas fa-circle"></i>
+                            Meningioma
+                            <span class="severity-indicator severity-low">Low Grade</span>
+                        </h3>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="tumor-content" id="meningioma">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <h4><i class="fas fa-stethoscope"></i> Doctor's Feedback</h4>
+                                <p>Meningiomas are typically benign and slow-growing. AI detection excels at identifying the characteristic "dural tail" sign and smooth borders. Many cases can be monitored rather than immediately treated, especially in elderly patients.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4><i class="fas fa-prescription-bottle-alt"></i> Treatment Recommendations</h4>
+                                <ul>
+                                    <li>Regular MRI monitoring for small, asymptomatic tumors</li>
+                                    <li>Surgical resection for symptomatic or growing lesions</li>
+                                    <li>Stereotactic radiosurgery for surgically inaccessible tumors</li>
+                                    <li>Observation with 6-month follow-up imaging</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tumor-section">
+                    <div class="tumor-header" onclick="toggleSection('pituitary')">
+                        <h3>
+                            <i class="fas fa-dot-circle"></i>
+                            Pituitary Adenoma
+                            <span class="severity-indicator severity-medium">Variable Grade</span>
+                        </h3>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="tumor-content" id="pituitary">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <h4><i class="fas fa-stethoscope"></i> Doctor's Feedback</h4>
+                                <p>Pituitary adenomas often present with hormonal symptoms before imaging detection. AI analysis helps distinguish microadenomas from normal pituitary variations. Hormonal assessment is crucial alongside imaging findings.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4><i class="fas fa-prescription-bottle-alt"></i> Treatment Recommendations</h4>
+                                <ul>
+                                    <li>Endocrine function testing (prolactin, growth hormone, cortisol)</li>
+                                    <li>Transsphenoidal surgery for large or symptomatic tumors</li>
+                                    <li>Medical management with dopamine agonists for prolactinomas</li>
+                                    <li>Regular endocrine monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tumor-section">
+                    <div class="tumor-header" onclick="toggleSection('astrocytoma')">
+                        <h3>
+                            <i class="fas fa-star"></i>
+                            Low-Grade Astrocytoma
+                            <span class="severity-indicator severity-medium">Grade II</span>
+                        </h3>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="tumor-content" id="astrocytoma">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <h4><i class="fas fa-stethoscope"></i> Doctor's Feedback</h4>
+                                <p>Low-grade astrocytomas show subtle imaging features that AI helps identify. These tumors have potential for malignant transformation over time. IDH mutation status significantly impacts prognosis and treatment decisions.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4><i class="fas fa-prescription-bottle-alt"></i> Treatment Recommendations</h4>
+                                <ul>
+                                    <li>Molecular testing (IDH1/2, 1p19q codeletion)</li>
+                                    <li>Maximal safe resection when feasible</li>
+                                    <li>Consider radiation therapy for high-risk features</li>
+                                    <li>Regular surveillance imaging every 3-6 months</li>
+                                    <li>Seizure management if indicated</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tumor-section">
+                    <div class="tumor-header" onclick="toggleSection('metastatic')">
+                        <h3>
+                            <i class="fas fa-share-alt"></i>
+                            Metastatic Brain Tumors
+                            <span class="severity-indicator severity-high">Secondary</span>
+                        </h3>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="tumor-content" id="metastatic">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <h4><i class="fas fa-stethoscope"></i> Doctor's Feedback</h4>
+                                <p>Brain metastases are the most common brain tumors in adults. AI detection helps identify multiple lesions and characterize enhancement patterns. Primary cancer source significantly influences treatment approach and prognosis.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4><i class="fas fa-prescription-bottle-alt"></i> Treatment Recommendations</h4>
+                                <ul>
+                                    <li>Identify and treat primary cancer source</li>
+                                    <li>Stereotactic radiosurgery for 1-3 lesions</li>
+                                    <li>Whole brain radiation for multiple lesions</li>
+                                    <li>Surgical resection for large, symptomatic lesions</li>
+                                    <li>Systemic therapy based on primary cancer type</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tumor-section">
+                    <div class="tumor-header" onclick="toggleSection('craniopharyngioma')">
+                        <h3>
+                            <i class="fas fa-brain"></i>
+                            Craniopharyngioma
+                            <span class="severity-indicator severity-medium">Benign</span>
+                        </h3>
+                        <i class="fas fa-chevron-down expand-icon"></i>
+                    </div>
+                    <div class="tumor-content" id="craniopharyngioma">
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <h4><i class="fas fa-stethoscope"></i> Doctor's Feedback</h4>
+                                <p>Craniopharyngiomas are benign but locally aggressive tumors near the pituitary. AI detection identifies characteristic calcifications and cystic components. Despite being benign, location makes treatment challenging.</p>
+                            </div>
+                            <div class="info-card">
+                                <h4><i class="fas fa-prescription-bottle-alt"></i> Treatment Recommendations</h4>
+                                <ul>
+                                    <li>Multidisciplinary team approach essential</li>
+                                    <li>Endoscopic transsphenoidal surgery when possible</li>
+                                    <li>Hormone replacement therapy post-surgery</li>
+                                    <li>Radiation therapy for residual tumor</li>
+                                    <li>Long-term endocrine and ophthalmologic follow-up</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 10px; padding: 20px; margin-top: 30px;">
+                    <h4 style="color: #856404; margin: 0 0 10px 0;">
+                        <i class="fas fa-exclamation-triangle"></i> Important Disclaimer
+                    </h4>
+                    <p style="color: #856404; margin: 0;">
+                        This information is for educational purposes only and should not replace professional medical consultation. AI detection results require validation by qualified radiologists and oncologists. Always consult with your healthcare provider for personalized treatment decisions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openCommentsModal() {
+            document.getElementById('commentsModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCommentsModal() {
+            document.getElementById('commentsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleSection(sectionId) {
+            const content = document.getElementById(sectionId);
+            const header = content.previousElementSibling;
+            
+            if (content.classList.contains('expanded')) {
+                content.classList.remove('expanded');
+                header.classList.remove('expanded');
+            } else {
+                // Close all other sections
+                document.querySelectorAll('.tumor-content.expanded').forEach(el => {
+                    el.classList.remove('expanded');
+                    el.previousElementSibling.classList.remove('expanded');
+                });
+                
+                // Open clicked section
+                content.classList.add('expanded');
+                header.classList.add('expanded');
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('commentsModal');
+            if (event.target === modal) {
+                closeCommentsModal();
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeCommentsModal();
+            }
+        });
+    </script>
+</body>
+</html>
+            <div class="dashboard-card">
+                <i class="fas fa-history"></i>
+                <h3>Detection History</h3>
+                <p>View your previous scan results and AI analysis.</p>
+            </div>
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ with AI Chatbot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .dashboard-card i {
+            font-size: 48px;
+            color: #4a90e2;
+            margin-bottom: 16px;
+        }
+        
+        .dashboard-card h3 {
+            margin: 0 0 12px 0;
+            color: #333;
+            font-size: 24px;
+        }
+        
+        .dashboard-card p {
+            color: #666;
+            margin: 0 0 20px 0;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+        
+        /* Chatbot Modal Styles */
+        .chatbot-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+        
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chatbot-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-chatbot {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .close-chatbot:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .message.user {
+            flex-direction: row-reverse;
+        }
+        
+        .message-content {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .message.user .message-content {
+            background: #4a90e2;
+            color: white;
+        }
+        
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .message.bot .message-avatar {
+            background: #4a90e2;
+            color: white;
+        }
+        
+        .message.user .message-avatar {
+            background: #666;
+            color: white;
+        }
+        
+        .chat-input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .chat-input-form {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .chat-input:focus {
+            border-color: #4a90e2;
+        }
+        
+        .send-button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+        
+        .send-button:hover {
+            background: #357abd;
+        }
+        
+        .send-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .typing-indicator {
+            display: none;
+            padding: 8px 16px;
+            color: #666;
+            font-style: italic;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 480px) {
+            .chatbot-container {
+                width: 95%;
+                height: 70%;
+                bottom: 10px;
+                right: 2.5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-card">
+        <i class="fas fa-question-circle"></i>
+        <h3>FAQ / Help</h3>
+        <p>Find answers to common questions and get support.</p>
+        <button class="btn" onclick="openChatbot()">
+            <i class="fas fa-robot"></i> Chat with AI Assistant
+        </button>
+    </div>
+
+    <div id="chatbotModal" class="chatbot-modal">
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <h3>
+                    <i class="fas fa-robot"></i>
+                    AI Assistant
+                </h3>
+                <button class="close-chatbot" onclick="closeChatbot()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        Hello! I'm your AI assistant. I'm here to help you with any questions about our medical services, appointments, scan results, or general health inquiries. How can I assist you today?
+                    </div>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                AI is typing...
+            </div>
+            
+            <div class="chat-input-container">
+                <form class="chat-input-form" id="chatForm">
+                    <input 
+                        type="text" 
+                        class="chat-input" 
+                        id="chatInput" 
+                        placeholder="Type your question here..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="send-button" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Knowledge base for the AI assistant
+        const knowledgeBase = {
+            greetings: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'],
+            appointments: {
+                keywords: ['appointment', 'book', 'schedule', 'doctor', 'visit', 'consultation'],
+                response: "To book an appointment, you can use our 'Contact Doctor' feature on the dashboard. You'll need to provide your details, select a specialty, choose your preferred date and time, and describe your health concern. Our team will contact you to confirm the appointment."
+            },
+            scans: {
+                keywords: ['scan', 'ct', 'mri', 'upload', 'image', 'detection', 'ai analysis'],
+                response: "Our AI-powered scan detection service can analyze CT and MRI images to help identify potential health issues. To upload a scan, use the 'Upload New Scan' feature on your dashboard. Our AI will process the image and provide preliminary results, though you should always consult with a doctor for professional interpretation."
+            },
+            symptoms: {
+                keywords: ['symptom', 'pain', 'headache', 'fever', 'cough', 'sick', 'illness', 'health issue'],
+                response: "For symptom checking, you can use our AI-powered symptom checker tool. Describe your symptoms, and our system will provide preliminary insights. However, please remember that this is not a substitute for professional medical advice. If you're experiencing severe symptoms, please contact a healthcare provider immediately."
+            },
+            emergency: {
+                keywords: ['emergency', 'urgent', 'severe', 'chest pain', 'difficulty breathing', 'unconscious'],
+                response: "⚠️ If this is a medical emergency, please call emergency services immediately or go to the nearest emergency room. Our service is not intended for emergency situations."
+            },
+            reports: {
+                keywords: ['report', 'results', 'test results', 'lab', 'download'],
+                response: "You can view and download your medical reports from the 'View Reports' section on your dashboard. All your scan results, lab tests, and medical documents will be available there in PDF format."
+            },
+            general: {
+                keywords: ['help', 'how', 'what', 'where', 'when', 'why'],
+                response: "I'm here to help! You can ask me about booking appointments, uploading scans, checking symptoms, viewing reports, or any other questions about our medical services. What would you like to know more about?"
+            }
+        };
+
+        function openChatbot() {
+            document.getElementById('chatbotModal').style.display = 'block';
+            document.getElementById('chatInput').focus();
+        }
+
+        function closeChatbot() {
+            document.getElementById('chatbotModal').style.display = 'none';
+        }
+
+        function addMessage(content, isUser = false) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-${isUser ? 'user' : 'robot'}"></i>
+                </div>
+                <div class="message-content">${content}</div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function generateResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            // Check for greetings
+            if (knowledgeBase.greetings.some(greeting => message.includes(greeting))) {
+                return "Hello! I'm happy to help you today. You can ask me about appointments, scan uploads, symptom checking, viewing reports, or any other questions about our medical services. What would you like to know?";
+            }
+            
+            // Check for emergency keywords
+            if (knowledgeBase.emergency.keywords.some(keyword => message.includes(keyword))) {
+                return knowledgeBase.emergency.response;
+            }
+            
+            // Check for appointments
+            if (knowledgeBase.appointments.keywords.some(keyword => message.includes(keyword))) {
+                return knowledgeBase.appointments.response;
+            }
+            
+            // Check for scans
+            if (knowledgeBase.scans.keywords.some(keyword => message.includes(keyword))) {
+                return knowledgeBase.scans.response;
+            }
+            
+            // Check for symptoms
+            if (knowledgeBase.symptoms.keywords.some(keyword => message.includes(keyword))) {
+                return knowledgeBase.symptoms.response;
+            }
+            
+            // Check for reports
+            if (knowledgeBase.reports.keywords.some(keyword => message.includes(keyword))) {
+                return knowledgeBase.reports.response;
+            }
+            
+            // Check for general help
+            if (knowledgeBase.general.keywords.some(keyword => message.includes(keyword))) {
+                return knowledgeBase.general.response;
+            }
+            
+            // Default response
+            return "I understand you're asking about something, but I'd like to make sure I give you the most helpful information. Could you please be more specific? I can help with appointments, scan uploads, symptom checking, viewing reports, or general questions about our medical services.";
+        }
+
+        // Handle form submission
+        document.getElementById('chatForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, true);
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Simulate AI thinking time
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = generateResponse(message);
+                addMessage(response);
+            }, 1000 + Math.random() * 1000); // Random delay between 1-2 seconds
+        });
+
+        // Handle Enter key in input
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('chatForm').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Close chatbot when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('chatbotModal');
+            if (e.target === modal) {
+                closeChatbot();
+            }
+        });
+    </script>
+</body>
+</html>
+            <!-- Patient Reports Container -->
+            <div id="patientReports" class="dashboard-reports"></div>
+        </div>
+        <!-- Doctor Dashboard -->
+        <div id="doctorDashboard" class="dashboard-container" style="display:none; flex-wrap: wrap; justify-content: center; gap: 30px;">
+            <div class="dashboard-card">
+                <i class="fas fa-users"></i>
+                <h3>Patient Cases</h3>
+                <p>View and manage your assigned patient cases.</p>
+                <a href="#doctorReports" class="btn btn-sm">View Cases</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-file-medical-alt"></i>
+                <h3>Add Comments</h3>
+                <p>Review scans and add your medical comments.</p>
+                <a href="#doctorReports" class="btn btn-sm">Add Comments</a>
+            </div>
+            <div class="dashboard-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>Mark as Reviewed</h3>
+                <p>Mark cases as reviewed and notify patients.</p>
+                <a href="#doctorReports" class="btn btn-sm">Mark Reviewed</a>
+            </div>
+            <!-- Doctor Reports Container -->
+            <div id="doctorReports" class="dashboard-reports"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2><i class="fas fa-brain"></i> Brain Tumor AI</h2>
+                <p>AI for Early Brain Tumor Detection</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#patients">Patients</a></li>
+                    <li><a href="{{ url_for('symptom_checker') }}">Detection</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#login">Login/Sign-Up</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 NeuroAI Diagnostics | All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

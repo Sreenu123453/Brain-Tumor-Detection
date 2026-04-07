@@ -1,0 +1,145 @@
+/* Custom styles for Brain Tumor Detection App */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #f8fafc 0%, #e0e7ef 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.container {
+    background: #fff;
+    max-width: 480px;
+    margin: 40px auto 0 auto;
+    padding: 32px 28px 24px 28px;
+    border-radius: 18px;
+    box-shadow: 0 6px 32px rgba(60, 72, 88, 0.12);
+}
+
+h2, h3 {
+    color: #2d3a4b;
+    margin-top: 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+label {
+    font-weight: 500;
+    color: #3a4a5d;
+    margin-bottom: 4px;
+}
+
+input[type="number"],
+select,
+input[type="file"] {
+    padding: 8px 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #f5f7fa;
+    transition: border 0.2s;
+}
+
+input[type="number"]:focus,
+select:focus,
+input[type="file"]:focus {
+    border: 1.5px solid #5b9aff;
+    outline: none;
+}
+
+button {
+    background: linear-gradient(90deg, #5b9aff 0%, #3a7bd5 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 0;
+    font-size: 1.08rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(90, 155, 255, 0.08);
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #3a7bd5 0%, #5b9aff 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+a {
+    color: #3a7bd5;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 18px;
+    display: inline-block;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #1a4a8a;
+    text-decoration: underline;
+}
+
+ul {
+    padding-left: 20px;
+    margin: 10px 0 18px 0;
+}
+
+img {
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(60, 72, 88, 0.10);
+    margin: 18px 0;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+    .container {
+        max-width: 98vw;
+        padding: 16px 6vw 16px 6vw;
+    }
+    h2, h3 {
+        font-size: 1.2rem;
+    }
+    button {
+        font-size: 1rem;
+        padding: 10px 0;
+    }
+}
+
+.upload-card, .result-card {
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+.upload-card:hover, .result-card:hover {
+    box-shadow: 0 8px 32px rgba(21,101,192,0.13);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.btn-animated {
+    box-shadow: 0 2px 8px rgba(21,101,192,0.08);
+    border-radius: 8px;
+}
+
+.btn-animated:active {
+    transform: scale(0.98);
+}
+
+.result-prediction {
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(56,142,60,0.08);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    background: #e3eaf2;
+}
+::-webkit-scrollbar-thumb {
+    background: #b3c6e6;
+    border-radius: 8px;
+} 

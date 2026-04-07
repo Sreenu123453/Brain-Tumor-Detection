@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fused Image Upload</title>
+    <link rel="stylesheet" href="/static/custom.css">
+    <style>
+        .upload-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .upload-section {
+            background: #f8f8f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .upload-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .file-input {
+            margin: 10px 0;
+        }
+        .file-input input[type="file"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+        }
+        .preview-img { display: block; margin: 10px auto; max-width: 250px; max-height: 250px; border-radius: 8px; border: 1px solid #ccc; }
+        .submit-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+        .note {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-container">
+        <h2>Fused Image Analysis</h2>
+        
+        <div class="note">
+            <strong>Note:</strong> Please upload both CT and MRI scans for comprehensive analysis. 
+            The system will analyze both images and provide detailed results including segmentation and GradCAM visualization.
+        </div>
+        
+        <form action="/fused_upload" method="post" enctype="multipart/form-data">
+            <div class="upload-section">
+                <h3>Upload CT Scan</h3>
+                <div class="file-input">
+                    <input type="file" name="ct_image" id="ct_image" accept="image/*" required onchange="previewCT(event)">
+                </div>
+                <img id="ct_preview" class="preview-img" style="display:none;"/>
+                <p><small>Please upload a CT scan image (JPG, PNG, etc.)</small></p>
+            </div>
+            
+            <div class="upload-section">
+                <h3>Upload MRI Scan</h3>
+                <div class="file-input">
+                    <input type="file" name="mri_image" id="mri_image" accept="image/*" required onchange="previewMRI(event)">
+                </div>
+                <img id="mri_preview" class="preview-img" style="display:none;"/>
+                <p><small>Please upload an MRI scan image (JPG, PNG, etc.)</small></p>
+            </div>
+            
+            <div style="text-align: center;">
+                <button type="submit" class="submit-btn">Analyze Images</button>
+            </div>
+        </form>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/">Back to Home</a>
+        </div>
+    </div>
+    <script>
+        function previewCT(event) {
+            const [file] = event.target.files;
+            const preview = document.getElementById('ct_preview');
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+        }
+        function previewMRI(event) {
+            const [file] = event.target.files;
+            const preview = document.getElementById('mri_preview');
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html> 

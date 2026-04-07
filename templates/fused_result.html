@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fused Image Result</title>
+    <link rel="stylesheet" href="/static/custom.css">
+    <style>
+        .result-box { background: #f8f8f8; padding: 20px; border-radius: 8px; margin: 20px auto; max-width: 800px; }
+        .img-row { display: flex; gap: 20px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+        .img-col { text-align: center; margin: 10px; }
+        .img-col img { max-width: 200px; max-height: 200px; border-radius: 8px; border: 1px solid #ccc; }
+        .grade { font-size: 1.2em; font-weight: bold; color: #b22222; }
+        .section-title { font-size: 1.3em; font-weight: bold; margin: 20px 0 10px 0; color: #333; }
+        .original-img-section { text-align: center; margin-bottom: 20px; }
+        .filename-label { color: #555; font-size: 1em; margin-bottom: 5px; }
+        .confidence { color: #007bff; font-weight: bold; margin-bottom: 10px; }
+        .split-row { display: flex; gap: 40px; justify-content: center; margin-bottom: 30px; }
+        .split-col { flex: 1; min-width: 320px; max-width: 400px; background: #f8f8f8; border-radius: 8px; padding: 20px; }
+        .combined-image-section { text-align: center; margin: 30px 0; background: #f0f8ff; padding: 20px; border-radius: 8px; }
+        .combined-image-section h3 { color: #333; margin-bottom: 15px; }
+        .combined-image-section img { max-width: 600px; max-height: 300px; border-radius: 8px; border: 2px solid #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Fused Image Analysis Result</h2>
+        
+        <!-- Combined Image Section -->
+        {% if combined_image %}
+        <div class="combined-image-section">
+            <h3>Combined CT and MRI Scan</h3>
+            <p><em>Left: CT Scan | Right: MRI Scan</em></p>
+            <img src="/static/{{ combined_image }}" alt="Combined CT and MRI Scan" style="width: 100%; max-width: 600px;">
+        </div>
+        {% endif %}
+        
+        <div class="original-img-section">
+            <div style="display: flex; justify-content: center; gap: 40px;">
+                <div>
+                    <div class="filename-label">Original CT Image: {{ session['fused_ct_image'] }}</div>
+                    <img src="/uploads/{{ session['fused_ct_image'] }}" alt="Original CT" style="max-width:250px; max-height:250px;">
+                </div>
+                <div>
+                    <div class="filename-label">Original MRI Image: {{ session['fused_mri_image'] }}</div>
+                    <img src="/uploads/{{ session['fused_mri_image'] }}" alt="Original MRI" style="max-width:250px; max-height:250px;">
+                </div>
+            </div>
+        </div>
+        {% if not ct_positive and (mri_positive or mri_prob > 70) %}
+            <div class="result-box">
+                <p><strong>CT Scan Confidence:</strong> {{ ct_prob }}%</p>
+                <p><strong>MRI Scan Confidence:</strong> {{ mri_prob }}%</p>
+                <p style="color: #b22222; font-weight: bold;">When compared, the MRI scan has more than 70% accuracy, so the overall result is: <u>Brain tumor is detected.</u></p>
+            </div>
+        {% elif ct_positive and mri_positive %}
+            <div class="result-box">
+                <p><strong>Prediction:</strong> {{ message }}</p>
+                <p class="confidence">Overall Accuracy: {{ avg_prob }}%</p>
+            </div>
+        {% elif ct_positive and not (mri_positive or mri_prob > 70) %}
+            <div class="result-box">
+                <p><strong>CT Scan Confidence:</strong> {{ ct_prob }}%</p>
+                <p><strong>MRI Scan Confidence:</strong> {{ mri_prob }}%</p>
+                <p style="color: #b22222; font-weight: bold;">CT scan detected a brain tumor, but MRI scan did not. Please consult your doctor for further evaluation.</p>
+            </div>
+        {% elif not ct_positive and not (mri_positive or mri_prob > 70) %}
+            <div class="result-box">
+                <p><strong>CT Scan Confidence:</strong> {{ ct_prob }}%</p>
+                <p><strong>MRI Scan Confidence:</strong> {{ mri_prob }}%</p>
+                <p style="color: #228B22; font-weight: bold;">Your brain is healthy and you are fine.</p>
+            </div>
+        {% endif %}
+        <div class="split-row">
+            <div class="split-col">
+                <div class="filename-label">CT Scan Result</div>
+                {% if ct_positive %}
+                    <p><strong>Prediction:</strong> Brain tumor detected in CT scan.</p>
+                {% else %}
+                    <p><strong>Prediction:</strong> Your brain is healthy.</p>
+                {% endif %}
+                <p class="confidence">CT Scan Confidence: {{ ct_prob }}%</p>
+                {% if ct_grade %}
+                    <p class="grade"><strong>Tumor Grade:</strong> {{ ct_grade }}</p>
+                    <p><strong>Explanation:</strong> {{ ct_explanation }}</p>
+                {% endif %}
+                {% if ct_mask and ct_overlay and ct_gradcam %}
+                    <div class="img-row">
+                        <div class="img-col">
+                            <div>Segmentation Mask</div>
+                            <img src="/static/{{ ct_mask }}" alt="CT Segmentation Mask">
+                        </div>
+                        <div class="img-col">
+                            <div>Overlay</div>
+                            <img src="/static/{{ ct_overlay }}" alt="CT Overlay">
+                        </div>
+                        <div class="img-col">
+                            <div>Grad-CAM</div>
+                            <img src="/static/{{ ct_gradcam }}" alt="CT Grad-CAM">
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="split-col">
+                <div class="filename-label">MRI Scan Result</div>
+                {% if mri_positive or mri_prob > 70 %}
+                    <p><strong>Prediction:</strong> Brain tumor detected in MRI scan.</p>
+                {% else %}
+                    <p><strong>Prediction:</strong> Your brain is healthy.</p>
+                {% endif %}
+                <p class="confidence">MRI Scan Confidence: {{ mri_prob }}%</p>
+                {% if mri_grade %}
+                    <p class="grade"><strong>Tumor Grade:</strong> {{ mri_grade }}</p>
+                    <p><strong>Explanation:</strong> {{ mri_explanation }}</p>
+                {% endif %}
+                {% if mri_mask and mri_overlay and mri_gradcam %}
+                    <div class="img-row">
+                        <div class="img-col">
+                            <div>Segmentation Mask</div>
+                            <img src="/static/{{ mri_mask }}" alt="MRI Segmentation Mask">
+                        </div>
+                        <div class="img-col">
+                            <div>Overlay</div>
+                            <img src="/static/{{ mri_overlay }}" alt="MRI Overlay">
+                        </div>
+                        <div class="img-col">
+                            <div>Grad-CAM</div>
+                            <img src="/static/{{ mri_gradcam }}" alt="MRI Grad-CAM">
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        {% if medicines %}
+            <div class="result-box">
+                <p><strong>Recommended Medicines:</strong></p>
+                <ul>
+                    {% for med in medicines %}
+                        <li>{{ med }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html> 
